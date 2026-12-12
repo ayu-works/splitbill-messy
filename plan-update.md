@@ -10,11 +10,11 @@ Checker: https://baseline-production-3bfd36c9.up.railway.app (city `blr`)
 
 | Metric | Baseline | Now | Target |
 |---|---|---|---|
-| Hidden contract tests | 3 / 10 | not checked yet (all 10 covered by local tests) | 10 / 10 |
-| Coverage of `app/` (excl. demo.py) | 61.16% | 100% (local) | 100% |
-| Ruff issues (E, F, I, B, 100 chars) | 4 | 0 (local) | 0 |
-| Functions over budget | 1 | 0 (local) | 0 |
-| **Score** | **32.37** | **100 expected, not checked on the site yet** | **100** |
+| Hidden contract tests | 3 / 10 | 10 / 10 | 10 / 10 |
+| Coverage of `app/` (excl. demo.py) | 61.16% | 100% | 100% |
+| Ruff issues (E, F, I, B, 100 chars) | 4 | 0 | 0 |
+| Functions over budget | 1 | 0 | 0 |
+| **Score** | **32.37** | **100** | **100** |
 
 ## Checks
 
@@ -61,7 +61,7 @@ Estimates assume coverage stays at 61% until phase 5. The real number moves as c
 | 3 | Whole-rupee settlement in paise | 10/10 | ~61% | 1 ruff, 1 cx | ~60.9 | Done locally |
 | 4 | notifications.py line, split `_check_expense` | 10/10 | ~61% | 0, 0 | ~70.9 | Done locally |
 | 5 | Tests to 100% coverage | 10/10 | 100% | 0, 0 | 100 | Done locally |
-| 6 | Verify locally, push, check on the site | | | | 100 | Waiting for approval to push |
+| 6 | Verify locally, push, check on the site | | | | 100 | Done |
 
 ## Log
 
@@ -70,7 +70,7 @@ Add one entry per phase: date, what changed, local numbers, and the commit hash 
 - 2026-12-12: Forked to `ayu-works/splitbill-messy` and cloned with `upstream` set. Checked the
   original repo on the site: 32.37 (3/10, 61.16%, 4 Ruff, 1 complexity). A local Ruff run with
   the checker's rules finds the same 4 issues.
-- 2026-12-12: Phases 1–5 done locally, not committed. The code in app/ was rewritten:
+- 2026-12-12: Phases 1–5 done. The code in app/ was rewritten:
   - errors map to 404 and 422 through exception handlers, and `swallow` is gone
   - amounts are parsed strictly into integer paise
   - all SQL uses parameters and connections are closed
@@ -80,4 +80,5 @@ Add one entry per phase: date, what changed, local numbers, and the commit hash 
   There are 86 tests in tests/, and they all pass. Coverage of app/ is 100% (191 of 191
   statements). Ruff with the checker's rules finds 0 issues, and no function is over 45 lines or
   8 branches. `python -m app.demo` prints Dev pays Asha ₹34.00 and Rhea pays Asha ₹33.00.
-  Next: commit, push to main and check on the site (waiting for approval).
+  Committed as 75346b2 and pushed to main. The site scored it **100**: 10/10 tests, 100%
+  coverage, 0 Ruff issues, 0 complexity issues.
